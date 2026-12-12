@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BioGenesis 3D | Artificial Life & Neural Soft-Body Ecosystem</title>
+  <meta name="description" content="Simulador 3D de vida artificial abisal con redes neuronales evolutivas, física de cuerpos blandos Verlet y selección natural.">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Importmap oficial para Three.js y OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Canvas 3D WebGL -->
+  <canvas id="abyss-canvas"></canvas>
+
+  <!-- HUD Superior Táctico -->
+  <header class="hud-header">
+    <div class="brand-block">
+      <div class="brand-badge">PROYECTO 20 · ARTIFICIAL LIFE</div>
+      <h1 class="brand-title">BIOGENESIS <span>3D</span></h1>
+      <span class="brand-sub">NEURAL SOFT-BODY ECOSYSTEM & DARWINIAN EVOLUTION</span>
+    </div>
+
+    <div class="telemetry-bar">
+      <div class="telem-item">
+        <span class="telem-label">POBLACIÓN VIVA</span>
+        <strong id="lbl-pop" class="telem-val">30</strong>
+      </div>
+      <div class="telem-item">
+        <span class="telem-label">GENERACIÓN MÁX</span>
+        <strong id="lbl-gen" class="telem-val">Gen 1</strong>
+      </div>
+      <div class="telem-item">
+        <span class="telem-label">NUTRIENTES EN AGUA</span>
+        <strong id="lbl-food" class="telem-val">120</strong>
+      </div>
+      <div class="telem-item">
+        <span class="telem-label">RENDIMIENTO</span>
+        <strong id="lbl-fps" class="telem-val">60 FPS</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inspector de Cerebro Neural (Lateral Derecho) -->
+  <aside id="inspector-drawer" class="inspector-drawer">
+    <div class="drawer-header">
+      <span class="chip">INSPECTOR NEURAL</span>
+      <h2 id="insp-name">Especimen #--</h2>
+      <button id="btn-close-insp" class="btn-icon" title="Cerrar Inspector">&times;</button>
+    </div>
+
+    <!-- Canvas 2D para visualización del Grafo Conectoma -->
+    <div class="brain-view">
+      <canvas id="brain-canvas" width="280" height="180"></canvas>
+      <span class="brain-hint">Pulsos de activación neuronal en tiempo real</span>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <span>Energía Vital</span>
+        <strong id="insp-energy">100%</strong>
+        <div class="progress-bar"><div id="bar-energy" class="bar-fill"></div></div>
+      </div>
+      <div class="metric-box">
+        <span>Generación</span>
+        <strong id="insp-gen">Gen 1</strong>
+      </div>
+      <div class="metric-box">
+        <span>Comida Ingerida</span>
+        <strong id="insp-food-count">0</strong>
+      </div>
+      <div class="metric-box">
+        <span>Velocidad Hidrodinámica</span>
+        <strong id="insp-speed">0.0 m/s</strong>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button id="btn-track-creature" class="hud-btn primary">Seguir con Cámara 🎥</button>
+    </div>
+  </aside>
+
+  <!-- Barra Inferior de Control de Ecosistema -->
+  <footer class="hud-footer">
+    <div class="controls-rack">
+      <button id="btn-feed" class="hud-btn primary">
+        <span class="icon">✨</span> Generar Nutrientes
+      </button>
+
+      <div class="control-unit">
+        <label for="rng-mutation">Tasa de Mutación: <strong id="val-mutation">15%</strong></label>
+        <input type="range" id="rng-mutation" min="1" max="50" value="15">
+      </div>
+
+      <div class="control-unit">
+        <label for="rng-speed">Velocidad del Tiempo: <strong id="val-speed">1.0x</strong></label>
+        <input type="range" id="rng-speed" min="0.5" max="3.0" step="0.5" value="1.0">
+      </div>
+
+      <button id="btn-reset-cam" class="hud-btn secondary" title="Reiniciar Cámara">
+        Vista General
+      </button>
+    </div>
+
+    <div class="instructions-pill">
+      <span>🖱️ <strong>Clic en una criatura:</strong> Inspeccionar cerebro</span>
+      <span>•</span>
+      <span>🖱️ <strong>Clic en el agua:</strong> Arrojar nutriente</span>
+    </div>
+  </footer>
+
+  <!-- Modal de Inicio de Audio Abisal -->
+  <div id="audio-overlay" class="audio-overlay">
+    <div class="overlay-modal">
+      <div class="modal-badge">SÍNTESIS ACÚSTICA DSP EN TIEMPO REAL</div>
+      <h2>Sumergirse en el Abismo 3D</h2>
+      <p>
+        BioGenesis 3D simula un ecosistema vivo de criaturas blandas gobernadas por neuroevolución.
+        El audio recrea la resonancia hidrostática de las profundidades marinas mediante síntesis por software con la Web Audio API.
+      </p>
+      <button id="btn-start-sim" class="pulse-button">INICIAR ECOSISTEMA</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
